@@ -1,0 +1,495 @@
+@prefix : <http://api.stardog.com/> .\r
+@prefix stardog: <tag:stardog:api:> .\r
+@prefix owl: <http://www.w3.org/2002/07/owl#> .\r
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\r
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\r
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\r
+\r
+<http://PAonto.com> a owl:Ontology .\r
+<http://PAonto.com#defines> a owl:ObjectProperty .\r
+<http://PAonto.com#consistsOf> a owl:ObjectProperty , owl:TransitiveProperty .\r
+<http://PAonto.com#has> a owl:ObjectProperty .\r
+<http://PAonto.com#realizes> a owl:ObjectProperty .\r
+<http://PAonto.com#describes> a owl:ObjectProperty .\r
+<http://PAonto.com#requires> a owl:ObjectProperty .\r
+<http://PAonto.com#neighbours> a owl:ObjectProperty , owl:SymmetricProperty .\r
+<http://PAonto.com#capableOf> a owl:ObjectProperty .\r
+<http://PAonto.com#precedes> a owl:ObjectProperty , owl:TransitiveProperty .\r
+<http://PAonto.com#fprecedes> a owl:ObjectProperty , owl:TransitiveProperty .\r
+<http://PAonto.com#fconflicts> a owl:ObjectProperty , owl:SymmetricProperty .\r
+<http://PAonto.com#frequires> a owl:ObjectProperty .\r
+<http://PAonto.com#hasObjectiveFunction> a owl:ObjectProperty , owl:FunctionalProperty ;\r
+   rdfs:domain <http://PAonto.com#specification> ;\r
+   rdfs:range <http://PAonto.com#objectiveFunction> .\r
+<http://PAonto.com#specification> a owl:Class ;\r
+   rdfs:subClassOf owl:Thing .\r
+<http://PAonto.com#objectiveFunction> a owl:Class ;\r
+   rdfs:subClassOf owl:Thing .\r
+<http://PAonto.com#runsOnResource> a owl:ObjectProperty , owl:FunctionalProperty ;\r
+   rdfs:domain <http://PAonto.com#processExecution> ;\r
+   rdfs:range <http://PAonto.com#resource> .\r
+<http://PAonto.com#resource> a owl:Class ;\r
+   rdfs:subClassOf owl:Thing .\r
+<http://PAonto.com#processExecution> a owl:Class ;\r
+   rdfs:subClassOf owl:Thing .\r
+<http://PAonto.com#runsProcess> a owl:ObjectProperty , owl:FunctionalProperty ;\r
+   rdfs:domain <http://PAonto.com#processExecution> ;\r
+   rdfs:range <http://PAonto.com#process> .\r
+<http://PAonto.com#process> a owl:Class ;\r
+   rdfs:subClassOf owl:Thing .\r
+<http://PAonto.com#hasPerformance> a owl:ObjectProperty .\r
+<http://PAonto.com#realPerformance> a owl:ObjectProperty , owl:FunctionalProperty ;\r
+   rdfs:range <http://PAonto.com#performance> ;\r
+   rdfs:subPropertyOf <http://PAonto.com#hasPerformance> .\r
+<http://PAonto.com#performance> a owl:Class ;\r
+   rdfs:subClassOf owl:Thing .\r
+<http://PAonto.com#expectedPerformance> a owl:ObjectProperty , owl:FunctionalProperty ;\r
+   rdfs:domain <http://PAonto.com#process> ;\r
+   rdfs:range <http://PAonto.com#performance> ;\r
+   rdfs:subPropertyOf <http://PAonto.com#hasPerformance> .\r
+<http://PAonto.com#originResource> a owl:ObjectProperty .\r
+<http://PAonto.com#targetResource> a owl:ObjectProperty .\r
+<http://PAonto.com#hasStartLocation> a owl:ObjectProperty .\r
+<http://PAonto.com#hasEndLocation> a owl:ObjectProperty .\r
+<http://PAonto.com#hasProcessExecution> a owl:ObjectProperty ;\r
+   rdfs:domain <http://PAonto.com#specification> ;\r
+   rdfs:range <http://PAonto.com#processExecution> .\r
+<http://PAonto.com#hasProposalGroup> a owl:ObjectProperty , owl:FunctionalProperty ;\r
+   rdfs:domain <http://PAonto.com#processExecution> ;\r
+   rdfs:range <http://PAonto.com#proposalGroup> .\r
+<http://PAonto.com#proposalGroup> a owl:FunctionalProperty , owl:Class ;\r
+   rdfs:domain <http://PAonto.com#processExecution> ;\r
+   rdfs:range xsd:string ;\r
+   rdfs:subClassOf owl:Thing .\r
+<http://PAonto.com#hasCoefficient> a owl:ObjectProperty ;\r
+   rdfs:domain <http://PAonto.com#objectiveFunction> ;\r
+   rdfs:range <http://PAonto.com#coefficient> .\r
+<http://PAonto.com#coefficient> a owl:Class ;\r
+   rdfs:subClassOf owl:Thing .\r
+<http://PAonto.com#length> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:range xsd:decimal .\r
+<http://PAonto.com#width> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:range xsd:decimal .\r
+<http://PAonto.com#height> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:range xsd:decimal .\r
+<http://PAonto.com#xCoordinate> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:range xsd:decimal .\r
+<http://PAonto.com#yCoordinate> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:range xsd:decimal .\r
+<http://PAonto.com#zCoordinate> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:range xsd:decimal .\r
+<http://PAonto.com#deadline> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#specification> ;\r
+   rdfs:range xsd:dateTime .\r
+<http://PAonto.com#realStartTime> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#processExecution> ;\r
+   rdfs:range xsd:dateTime .\r
+<http://PAonto.com#realEndTime> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#processExecution> ;\r
+   rdfs:range xsd:dateTime .\r
+<http://PAonto.com#duration> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#performance> ;\r
+   rdfs:range xsd:decimal .\r
+<http://PAonto.com#emissions> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#performance> ;\r
+   rdfs:range xsd:decimal .\r
+<http://PAonto.com#quality> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#performance> ;\r
+   rdfs:range xsd:decimal .\r
+<http://PAonto.com#costs> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#performance> ;\r
+   rdfs:range xsd:decimal .\r
+<http://PAonto.com#hasPriority> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#specification> ;\r
+   rdfs:range xsd:integer .\r
+<http://PAonto.com#isActive> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#resource> ;\r
+   rdfs:range xsd:boolean .\r
+<http://PAonto.com#plannedStartTime> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#processExecution> ;\r
+   rdfs:range xsd:dateTime .\r
+<http://PAonto.com#plannedEndTime> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#processExecution> ;\r
+   rdfs:range xsd:dateTime .\r
+<http://PAonto.com#hasErrorMessage> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#processExecution> ;\r
+   rdfs:range xsd:string .\r
+<http://PAonto.com#hasStatus> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#processExecution> ;\r
+   rdfs:range xsd:string .\r
+<http://PAonto.com#hasValue> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#coefficient> ;\r
+   rdfs:range xsd:decimal .\r
+<http://PAonto.com#coefficientFor> a owl:FunctionalProperty , owl:DatatypeProperty ;\r
+   rdfs:domain <http://PAonto.com#coefficient> ;\r
+   rdfs:range xsd:string .\r
+<http://PAonto.com#feature> a owl:Class ;\r
+   rdfs:subClassOf owl:Thing .\r
+<http://PAonto.com#product> a owl:Class ;\r
+   rdfs:subClassOf owl:Thing .\r
+<http://PAonto.com#location> a owl:Class ;\r
+   rdfs:subClassOf owl:Thing .\r
+<http://PAonto.com#none> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_230 , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_231 , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_232 , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_233 , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_234 .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_230 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#featConfl> ;\r
+   owl:onProperty <http://PAonto.com#fprecedes> .\r
+<http://PAonto.com#featConfl> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_240 .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_231 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#featLith> ;\r
+   owl:onProperty <http://PAonto.com#fprecedes> .\r
+<http://PAonto.com#featLith> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_238 , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_239 .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_232 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#featIonImplant> ;\r
+   owl:onProperty <http://PAonto.com#fprecedes> .\r
+<http://PAonto.com#featIonImplant> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_237 .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_233 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#featDiff> ;\r
+   owl:onProperty <http://PAonto.com#fprecedes> .\r
+<http://PAonto.com#featDiff> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_235 , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_236 .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_234 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#all> ;\r
+   owl:onProperty <http://PAonto.com#fprecedes> .\r
+<http://PAonto.com#all> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#feature> .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_235 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#featLith> ;\r
+   owl:onProperty <http://PAonto.com#fprecedes> .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_236 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#all> ;\r
+   owl:onProperty <http://PAonto.com#fprecedes> .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_237 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#all> ;\r
+   owl:onProperty <http://PAonto.com#fprecedes> .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_238 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#all> ;\r
+   owl:onProperty <http://PAonto.com#fprecedes> .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_239 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#featIonImplant> ;\r
+   owl:onProperty <http://PAonto.com#frequires> .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_240 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#all> ;\r
+   owl:onProperty <http://PAonto.com#fprecedes> .\r
+<http://PAonto.com#rollout> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#process> .\r
+<http://PAonto.com#diffusion> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#process> , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_241 .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_241 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#handling> ;\r
+   owl:onProperty <http://PAonto.com#requires> .\r
+<http://PAonto.com#handling> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#process> .\r
+<http://PAonto.com#ionImplantation> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#process> , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_242 .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_242 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#handling> ;\r
+   owl:onProperty <http://PAonto.com#requires> .\r
+<http://PAonto.com#lithography> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#process> , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_243 , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_244 , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_245 .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_243 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#handling> ;\r
+   owl:onProperty <http://PAonto.com#requires> .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_244 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#ionImplantation> ;\r
+   owl:onProperty <http://PAonto.com#requires> .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_245 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#diffusion> ;\r
+   owl:onProperty <http://PAonto.com#requires> .\r
+<http://PAonto.com#buffering> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#process> , _:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_246 .\r
+_:bnode_ea8b25aa_b6f6_4bfe_918f_854920135ef1_246 a owl:Restriction ;\r
+   owl:someValuesFrom <http://PAonto.com#handling> ;\r
+   owl:onProperty <http://PAonto.com#requires> .\r
+<http://PAonto.com#conflict> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#process> .\r
+<http://PAonto.com#initialize> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#process> .\r
+<http://PAonto.com#resConfl> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#resource> .\r
+<http://PAonto.com#resDiff> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#resource> .\r
+<http://PAonto.com#resIonImplant> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#resource> .\r
+<http://PAonto.com#resLith> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#resource> .\r
+<http://PAonto.com#resHandl> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#resource> .\r
+<http://PAonto.com#resBuff> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#resource> .\r
+<http://PAonto.com#specTypeA> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#specification> .\r
+<http://PAonto.com#specTypeB> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#specification> .\r
+<http://PAonto.com#lastResource> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#resHandl> .\r
+<http://PAonto.com#firstResource> a owl:Class ;\r
+   rdfs:subClassOf <http://PAonto.com#resHandl> .\r
+<http://PAonto.com#start> a <http://PAonto.com#none> , owl:NamedIndividual .\r
+<http://PAonto.com#end> a <http://PAonto.com#all> , owl:NamedIndividual .\r
+<http://PAonto.com#Fd1> a <http://PAonto.com#featDiff> , owl:NamedIndividual .\r
+<http://PAonto.com#Fd2> a <http://PAonto.com#featDiff> , owl:NamedIndividual .\r
+<http://PAonto.com#Fi1> a <http://PAonto.com#featIonImplant> , owl:NamedIndividual .\r
+<http://PAonto.com#Fi2> a <http://PAonto.com#featIonImplant> , owl:NamedIndividual .\r
+<http://PAonto.com#Fl1> a <http://PAonto.com#featLith> , owl:NamedIndividual .\r
+<http://PAonto.com#Fl2> a <http://PAonto.com#featLith> , owl:NamedIndividual .\r
+<http://PAonto.com#Fc1> a <http://PAonto.com#featConfl> , owl:NamedIndividual .\r
+<http://PAonto.com#partToStorage> a <http://PAonto.com#rollout> , owl:NamedIndividual ;\r
+   <http://PAonto.com#realizes> <http://PAonto.com#end> ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#partToStorageperformance> .\r
+<http://PAonto.com#partToStorageperformance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 3.0 ;\r
+   <http://PAonto.com#emissions> 0.0 ;\r
+   <http://PAonto.com#quality> 0.0 ;\r
+   <http://PAonto.com#costs> 0.0 .\r
+<http://PAonto.com#PD1> a <http://PAonto.com#diffusion> , owl:NamedIndividual ;\r
+   <http://PAonto.com#realizes> <http://PAonto.com#Fd1> ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PD1performance> .\r
+<http://PAonto.com#PD1performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 20.0 ;\r
+   <http://PAonto.com#emissions> 200.0 ;\r
+   <http://PAonto.com#quality> 10.0 ;\r
+   <http://PAonto.com#costs> 12.0 .\r
+<http://PAonto.com#PD2> a <http://PAonto.com#diffusion> , owl:NamedIndividual ;\r
+   <http://PAonto.com#realizes> <http://PAonto.com#Fd1> ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PD2performance> .\r
+<http://PAonto.com#PD2performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 21.0 ;\r
+   <http://PAonto.com#emissions> 180.0 ;\r
+   <http://PAonto.com#quality> 9.8 ;\r
+   <http://PAonto.com#costs> 11.0 .\r
+<http://PAonto.com#PD3> a <http://PAonto.com#diffusion> , owl:NamedIndividual ;\r
+   <http://PAonto.com#realizes> <http://PAonto.com#Fd1> ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PD3performance> .\r
+<http://PAonto.com#PD3performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 20.0 ;\r
+   <http://PAonto.com#emissions> 230.0 ;\r
+   <http://PAonto.com#quality> 9.6 ;\r
+   <http://PAonto.com#costs> 14.0 .\r
+<http://PAonto.com#PD4> a <http://PAonto.com#diffusion> , owl:NamedIndividual ;\r
+   <http://PAonto.com#realizes> <http://PAonto.com#Fd2> ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PD4performance> .\r
+<http://PAonto.com#PD4performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 20.0 ;\r
+   <http://PAonto.com#emissions> 210.0 ;\r
+   <http://PAonto.com#quality> 9.5 ;\r
+   <http://PAonto.com#costs> 10.0 .\r
+<http://PAonto.com#PD5> a <http://PAonto.com#diffusion> , owl:NamedIndividual ;\r
+   <http://PAonto.com#realizes> <http://PAonto.com#Fd2> ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PD5performance> .\r
+<http://PAonto.com#PD5performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 22.0 ;\r
+   <http://PAonto.com#emissions> 210.0 ;\r
+   <http://PAonto.com#quality> 9.9 ;\r
+   <http://PAonto.com#costs> 13.0 .\r
+<http://PAonto.com#PI1> a <http://PAonto.com#ionImplantation> , owl:NamedIndividual ;\r
+   <http://PAonto.com#realizes> <http://PAonto.com#Fi1> ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PI1performance> .\r
+<http://PAonto.com#PI1performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 13.0 ;\r
+   <http://PAonto.com#emissions> 340.0 ;\r
+   <http://PAonto.com#quality> 8.1 ;\r
+   <http://PAonto.com#costs> 30.0 .\r
+<http://PAonto.com#PI2> a <http://PAonto.com#ionImplantation> , owl:NamedIndividual ;\r
+   <http://PAonto.com#realizes> <http://PAonto.com#Fi2> ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PI2performance> .\r
+<http://PAonto.com#PI2performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 14.0 ;\r
+   <http://PAonto.com#emissions> 400.0 ;\r
+   <http://PAonto.com#quality> 8.0 ;\r
+   <http://PAonto.com#costs> 32.0 .\r
+<http://PAonto.com#PI3> a <http://PAonto.com#ionImplantation> , owl:NamedIndividual ;\r
+   <http://PAonto.com#realizes> <http://PAonto.com#Fi2> ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PI3performance> .\r
+<http://PAonto.com#PI3performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 12.5 ;\r
+   <http://PAonto.com#emissions> 389.0 ;\r
+   <http://PAonto.com#quality> 9.0 ;\r
+   <http://PAonto.com#costs> 31.0 .\r
+<http://PAonto.com#PL1> a <http://PAonto.com#lithography> , owl:NamedIndividual ;\r
+   <http://PAonto.com#realizes> <http://PAonto.com#Fl1> ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PL1performance> .\r
+<http://PAonto.com#PL1performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 6.0 ;\r
+   <http://PAonto.com#emissions> 200.0 ;\r
+   <http://PAonto.com#quality> 8.5 ;\r
+   <http://PAonto.com#costs> 4.0 .\r
+<http://PAonto.com#PL2> a <http://PAonto.com#lithography> , owl:NamedIndividual ;\r
+   <http://PAonto.com#realizes> <http://PAonto.com#Fl2> ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PL2performance> .\r
+<http://PAonto.com#PL2performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 7.0 ;\r
+   <http://PAonto.com#emissions> 223.0 ;\r
+   <http://PAonto.com#quality> 8.4 ;\r
+   <http://PAonto.com#costs> 3.5 .\r
+<http://PAonto.com#PH1> a <http://PAonto.com#handling> , owl:NamedIndividual ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PH1performance> .\r
+<http://PAonto.com#PH1performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 40.0 ;\r
+   <http://PAonto.com#emissions> 0.0 ;\r
+   <http://PAonto.com#quality> 0.0 ;\r
+   <http://PAonto.com#costs> 2.0 .\r
+<http://PAonto.com#PH2> a <http://PAonto.com#handling> , owl:NamedIndividual ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PH2performance> .\r
+<http://PAonto.com#PH2performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 43.0 ;\r
+   <http://PAonto.com#emissions> 0.0 ;\r
+   <http://PAonto.com#quality> 0.0 ;\r
+   <http://PAonto.com#costs> 1.8 .\r
+<http://PAonto.com#PH3> a <http://PAonto.com#handling> , owl:NamedIndividual ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PH3performance> .\r
+<http://PAonto.com#PH3performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 46.0 ;\r
+   <http://PAonto.com#emissions> 0.0 ;\r
+   <http://PAonto.com#quality> 0.0 ;\r
+   <http://PAonto.com#costs> 1.9 .\r
+<http://PAonto.com#PH4> a <http://PAonto.com#handling> , owl:NamedIndividual ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PH4performance> .\r
+<http://PAonto.com#PH4performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 38.0 ;\r
+   <http://PAonto.com#emissions> 0.0 ;\r
+   <http://PAonto.com#quality> 0.0 ;\r
+   <http://PAonto.com#costs> 2.0 .\r
+<http://PAonto.com#PH5> a <http://PAonto.com#handling> , owl:NamedIndividual ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PH5performance> .\r
+<http://PAonto.com#PH5performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 39.0 ;\r
+   <http://PAonto.com#emissions> 0.0 ;\r
+   <http://PAonto.com#quality> 0.0 ;\r
+   <http://PAonto.com#costs> 2.3 .\r
+<http://PAonto.com#PH6> a <http://PAonto.com#handling> , owl:NamedIndividual ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PH6performance> .\r
+<http://PAonto.com#PH6performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 40.0 ;\r
+   <http://PAonto.com#emissions> 0.0 ;\r
+   <http://PAonto.com#quality> 0.0 ;\r
+   <http://PAonto.com#costs> 2.1 .\r
+<http://PAonto.com#PB1> a <http://PAonto.com#buffering> , owl:NamedIndividual ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PB1performance> .\r
+<http://PAonto.com#PB1performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 20.0 ;\r
+   <http://PAonto.com#emissions> 10.0 ;\r
+   <http://PAonto.com#quality> 0.0 ;\r
+   <http://PAonto.com#costs> 0.0 .\r
+<http://PAonto.com#PB2> a <http://PAonto.com#buffering> , owl:NamedIndividual ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PB2performance> .\r
+<http://PAonto.com#PB2performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 23.0 ;\r
+   <http://PAonto.com#emissions> 12.0 ;\r
+   <http://PAonto.com#quality> 0.0 ;\r
+   <http://PAonto.com#costs> 0.0 .\r
+<http://PAonto.com#PB3> a <http://PAonto.com#buffering> , owl:NamedIndividual ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PB3performance> .\r
+<http://PAonto.com#PB3performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 21.0 ;\r
+   <http://PAonto.com#emissions> 13.0 ;\r
+   <http://PAonto.com#quality> 0.0 ;\r
+   <http://PAonto.com#costs> 0.0 .\r
+<http://PAonto.com#PB4> a <http://PAonto.com#buffering> , owl:NamedIndividual ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PB4performance> .\r
+<http://PAonto.com#PB4performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 22.0 ;\r
+   <http://PAonto.com#emissions> 11.0 ;\r
+   <http://PAonto.com#quality> 0.0 ;\r
+   <http://PAonto.com#costs> 0.0 .\r
+<http://PAonto.com#PB5> a <http://PAonto.com#buffering> , owl:NamedIndividual ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PB5performance> .\r
+<http://PAonto.com#PB5performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 19.0 ;\r
+   <http://PAonto.com#emissions> 9.0 ;\r
+   <http://PAonto.com#quality> 0.0 ;\r
+   <http://PAonto.com#costs> 0.0 .\r
+<http://PAonto.com#PC1> a <http://PAonto.com#conflict> , owl:NamedIndividual ;\r
+   <http://PAonto.com#realizes> <http://PAonto.com#Fc1> ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#PC1performance> .\r
+<http://PAonto.com#PC1performance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 0.0 ;\r
+   <http://PAonto.com#emissions> 0.0 ;\r
+   <http://PAonto.com#quality> 0.0 ;\r
+   <http://PAonto.com#costs> 0.0 .\r
+<http://PAonto.com#initPA> a <http://PAonto.com#initialize> , owl:NamedIndividual ;\r
+   <http://PAonto.com#realizes> <http://PAonto.com#start> ;\r
+   <http://PAonto.com#expectedPerformance> <http://PAonto.com#initPAperformance> .\r
+<http://PAonto.com#initPAperformance> a <http://PAonto.com#performance> , owl:NamedIndividual ;\r
+   <http://PAonto.com#duration> 1.0 ;\r
+   <http://PAonto.com#emissions> 0.0 ;\r
+   <http://PAonto.com#quality> 0.0 ;\r
+   <http://PAonto.com#costs> 0.0 .\r
+<http://PAonto.com#EndRobot> a <http://PAonto.com#lastResource> , owl:NamedIndividual ;\r
+   <http://PAonto.com#capableOf> <http://PAonto.com#partToStorage> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#D1> a <http://PAonto.com#resDiff> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#H1> ;\r
+   <http://PAonto.com#capableOf> <http://PAonto.com#PD1> , <http://PAonto.com#PD2> , <http://PAonto.com#PD3> , <http://PAonto.com#PD4> , <http://PAonto.com#PD5> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#H1> a <http://PAonto.com#resHandl> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#B1> ;\r
+   <http://PAonto.com#capableOf> <http://PAonto.com#initPA> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#D2> a <http://PAonto.com#resDiff> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#H1> ;\r
+   <http://PAonto.com#capableOf> <http://PAonto.com#PD2> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#D3> a <http://PAonto.com#resDiff> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#H1> ;\r
+   <http://PAonto.com#capableOf> <http://PAonto.com#PD3> , <http://PAonto.com#PD4> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#D4> a <http://PAonto.com#resDiff> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#H2> ;\r
+   <http://PAonto.com#capableOf> <http://PAonto.com#PD3> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#H2> a <http://PAonto.com#resHandl> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#B2> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#D5> a <http://PAonto.com#resDiff> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#H2> ;\r
+   <http://PAonto.com#capableOf> <http://PAonto.com#PD5> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#I1> a <http://PAonto.com#resIonImplant> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#H2> ;\r
+   <http://PAonto.com#capableOf> <http://PAonto.com#PI1> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#I2> a <http://PAonto.com#resIonImplant> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#H2> ;\r
+   <http://PAonto.com#capableOf> <http://PAonto.com#PI2> , <http://PAonto.com#PI3> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#I3> a <http://PAonto.com#resIonImplant> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#H3> ;\r
+   <http://PAonto.com#capableOf> <http://PAonto.com#PI3> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#H3> a <http://PAonto.com#resHandl> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#B3> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#L1> a <http://PAonto.com#resLith> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#H3> ;\r
+   <http://PAonto.com#capableOf> <http://PAonto.com#PL1> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#L2> a <http://PAonto.com#resLith> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#H3> ;\r
+   <http://PAonto.com#capableOf> <http://PAonto.com#PL1> , <http://PAonto.com#PL2> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#B1> a <http://PAonto.com#resBuff> , owl:NamedIndividual ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#B2> a <http://PAonto.com#resBuff> , owl:NamedIndividual ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#B3> a <http://PAonto.com#resBuff> , owl:NamedIndividual ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#H4> a <http://PAonto.com#resHandl> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#B1> , <http://PAonto.com#B4> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#B4> a <http://PAonto.com#resBuff> , owl:NamedIndividual ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#H5> a <http://PAonto.com#resHandl> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#B2> , <http://PAonto.com#B4> , <http://PAonto.com#B5> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#B5> a <http://PAonto.com#resBuff> , owl:NamedIndividual ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#H6> a <http://PAonto.com#resHandl> , owl:NamedIndividual ;\r
+   <http://PAonto.com#neighbours> <http://PAonto.com#B3> , <http://PAonto.com#B5> ;\r
+   <http://PAonto.com#isActive> true .\r
+<http://PAonto.com#C1> a <http://PAonto.com#resConfl> , owl:NamedIndividual ;\r
+   <http://PAonto.com#capableOf> <http://PAonto.com#PC1> ;\r
+   <http://PAonto.com#isActive> true .
