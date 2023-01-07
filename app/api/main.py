@@ -5,10 +5,11 @@ import time
 import requests
 from routes.internal import paAutomata, raAutomata, processExecutions, proposalRating
 from routes.external import specifications, resources
+from routes.initialization import customerOrders, general, initialResources
 from optimization.geneticAlgorithm.main import runGA
 
 from initialisation import checkInitialConsistencies
-
+import uvicorn
 app = FastAPI()
 
 @app.get("/users/{user_id}")
@@ -30,7 +31,9 @@ conn_details = {
 }
 
 app = FastAPI()
-routers = [resources, paAutomata, raAutomata, specifications, processExecutions, proposalRating]
+routers = [resources, paAutomata, raAutomata, specifications, processExecutions,
+           proposalRating, customerOrders, general, initialResources]
+
 for route in routers:
     app.include_router(route.router)
 #TODO add service functions, like checking if a spec is completed or only allowing an exit plan, if there is an invalid feature or order of features
@@ -76,4 +79,4 @@ async def ga():
 
 ### For Debug ###
 #if __name__ == '__main__':
-#   uvicorn.run(app, host="0.0.0.0", port=8000)
+   #uvicorn.run(app, host="0.0.0.0", port=8000)

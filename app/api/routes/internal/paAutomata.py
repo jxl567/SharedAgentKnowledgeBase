@@ -7,7 +7,7 @@ from decouple import config
 from decouple import config
 
 baseDIR = config("APIDIR")
-queryDIR =  "./routes/internal/queries/"
+queryDIR = baseDIR+"routes/internal/queries/"
 
 ontoName = config("BASEURI")
 router = APIRouter(
