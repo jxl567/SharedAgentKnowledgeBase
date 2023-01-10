@@ -1190,7 +1190,7 @@
 <location rdf:about="#exitHumanLocation">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
   <yCoordinate rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</yCoordinate>
-  <xCoordinate rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">120.0</xCoordinate>
+  <xCoordinate rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</xCoordinate>
 </location>
 
 <location rdf:about="#exitPartLocation">

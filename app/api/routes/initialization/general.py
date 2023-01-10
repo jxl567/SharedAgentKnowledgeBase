@@ -20,8 +20,8 @@ def implementCoordinates(coordinates, generalDict={}):
 
         if generalName not in generalDict.keys():
             generalDict[generalName] = {
-                "x": element["xCoordinate"]["value"],
-                "y": element["yCoordinate"]["value"]
+                "x": float(element["xCoordinate"]["value"]),
+                "y": float(element["yCoordinate"]["value"])
             }
 
     return generalDict
