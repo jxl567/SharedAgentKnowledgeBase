@@ -11,10 +11,29 @@ router = APIRouter(
     prefix="/initialization/general",
     tags=["Initialization"])
 
+getGeneralName = lambda element: getValue(element, "general")
+
 def implementCoordinates(coordinates, generalDict={}):
+    for element in coordinates["results"]["bindings"]:
+
+        generalName = getGeneralName(element)
+
+        if generalName not in generalDict.keys():
+            generalDict[generalName] = {
+                "x": element["xCoordinate"]["value"],
+                "y": element["yCoordinate"]["value"]
+            }
+
     return generalDict
 
 def implementProcessNames(processNames, generalDict):
+    print(processNames)
+    processNamesList = []
+    for element in processNames["results"]["bindings"]:
+        generalName = getGeneralName(element)
+        processNamesList.append(generalName)
+        #processNamesList.append(element)
+    generalDict["processNames"] = processNamesList
     return generalDict
 
 @router.get("/")
@@ -23,33 +42,6 @@ def getGeneral():
     processNames = runSelectQuery(readQuery("getGeneralProcessNames", queryDIR))
 
     generalDict = implementCoordinates(coordinates)
-    generalDict = implementProcessNames(coordinates, generalDict)
+    generalDict = implementProcessNames(processNames, generalDict)
 
-    '''
-    generalDict = {}
-
-    generalDict["simulationSize"] = {}
-    generalDict["simulationSize"]["x"] = 160
-    generalDict["simulationSize"]["y"] = 120
-
-    generalDict["exitHumanLocation"] = {}
-    generalDict["exitHumanLocation"]["x"] = 10
-    generalDict["exitHumanLocation"]["y"] = 10
-
-    generalDict["exitPartLocation"] = {}
-    generalDict["exitPartLocation"]["x"] = 6
-    generalDict["exitPartLocation"]["y"] = 10
-
-    generalDict["storageBufferLocation"] = {}
-    generalDict["storageBufferLocation"]["x"] = 142
-    generalDict["storageBufferLocation"]["y"] = 60
-
-    generalDict["processNames"] = ["S1",
-                                   "S2",
-                                   "S3",
-                                   "S4",
-                                   "S5",
-                                   "S6",]
-
-    '''
-    return processNames
+    return generalDict
