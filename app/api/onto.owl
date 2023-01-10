@@ -253,6 +253,7 @@
 
 <owl:Class rdf:about="#location">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="#general"/>
 </owl:Class>
 
 <owl:Class rdf:about="#processExecution">
@@ -270,7 +271,7 @@
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:Class>
 
-<owl:Class rdf:about="#">
+<owl:Class rdf:about="#general">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:Class>
 
@@ -478,6 +479,14 @@
 
 <owl:Class rdf:about="#specTypeB">
   <rdfs:subClassOf rdf:resource="#specification"/>
+</owl:Class>
+
+<owl:Class rdf:about="#size">
+  <rdfs:subClassOf rdf:resource="#general"/>
+</owl:Class>
+
+<owl:Class rdf:about="#processName">
+  <rdfs:subClassOf rdf:resource="#general"/>
 </owl:Class>
 
 <none rdf:about="#start">
@@ -1171,6 +1180,54 @@
   <hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasValue>
   <coefficientFor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">duration</coefficientFor>
 </coefficient>
+
+<size rdf:about="#simulationSize">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  <yCoordinate rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">120.0</yCoordinate>
+  <xCoordinate rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">160.0</xCoordinate>
+</size>
+
+<location rdf:about="#exitHumanLocation">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  <yCoordinate rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</yCoordinate>
+  <xCoordinate rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">120.0</xCoordinate>
+</location>
+
+<location rdf:about="#exitPartLocation">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  <xCoordinate rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</xCoordinate>
+  <yCoordinate rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</yCoordinate>
+</location>
+
+<location rdf:about="#storageBufferLocation">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  <yCoordinate rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">60.0</yCoordinate>
+  <xCoordinate rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">142.0</xCoordinate>
+</location>
+
+<processName rdf:about="#S1">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+</processName>
+
+<processName rdf:about="#S2">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+</processName>
+
+<processName rdf:about="#S3">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+</processName>
+
+<processName rdf:about="#S4">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+</processName>
+
+<processName rdf:about="#S5">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+</processName>
+
+<processName rdf:about="#S6">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+</processName>
 
 
 </rdf:RDF>

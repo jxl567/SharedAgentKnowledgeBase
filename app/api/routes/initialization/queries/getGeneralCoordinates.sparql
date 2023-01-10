@@ -1,0 +1,4 @@
+SELECT DISTINCT ?general ?xCoordinate ?yCoordinate WHERE {
+   ?general :xCoordinate ?xCoordinate;
+            :yCoordinate ?yCoordinate.
+} ORDER BY ?general

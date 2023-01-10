@@ -11,8 +11,21 @@ router = APIRouter(
     prefix="/initialization/general",
     tags=["Initialization"])
 
+def implementCoordinates(coordinates, generalDict={}):
+    return generalDict
+
+def implementProcessNames(processNames, generalDict):
+    return generalDict
+
 @router.get("/")
 def getGeneral():
+    coordinates = runSelectQuery(readQuery("getGeneralCoordinates", queryDIR))
+    processNames = runSelectQuery(readQuery("getGeneralProcessNames", queryDIR))
+
+    generalDict = implementCoordinates(coordinates)
+    generalDict = implementProcessNames(coordinates, generalDict)
+
+    '''
     generalDict = {}
 
     generalDict["simulationSize"] = {}
@@ -38,4 +51,5 @@ def getGeneral():
                                    "S5",
                                    "S6",]
 
-    return generalDict
+    '''
+    return processNames

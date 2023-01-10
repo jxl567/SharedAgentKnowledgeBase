@@ -1,0 +1,3 @@
+SELECT DISTINCT ?general WHERE {
+    ?general a/rdfs:subClassOf* :processName.
+}
