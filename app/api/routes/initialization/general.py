@@ -2,7 +2,7 @@ from fastapi import APIRouter
 from tools.runQuery import runUpdateQuery, runSelectQuery
 from tools.createQuery import readQuery, getValue
 from decouple import config
-
+#01/10/2023
 baseDIR = config("APIDIR")
 queryDIR = baseDIR+"/routes/initialization/queries/"
 

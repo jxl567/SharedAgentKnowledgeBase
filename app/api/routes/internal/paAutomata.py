@@ -4,7 +4,6 @@ from tools.createQuery import readQuery, getValue
 from optimization.MILP.main import runMILP
 from routes.internal.raAutomata import getRaAutomata
 from decouple import config
-from decouple import config
 
 baseDIR = config("APIDIR")
 queryDIR = baseDIR+"routes/internal/queries/"
