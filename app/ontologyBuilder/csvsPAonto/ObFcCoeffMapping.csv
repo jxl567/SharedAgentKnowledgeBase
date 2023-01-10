@@ -1,0 +1,8 @@
+matrix,abox,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,:hasCoefficient,coefficient,,,,,,,,,,,,,,,,
+,,ObjectiveFunction,,costsA1,costsA2,costsB1,costsB2,emissionsA1,emissionsA2,emissionsB1,emissionsB2,qualityA1,qualityA2,qualityB1,qualityB2,durationA1,durationA1,durationA1,durationA1
+,,,obFcA1,x,,,,x,,,,x,,,,x,,,
+,,,obFcA2,,x,,,,x,,,,x,,,,x,,
+,,,obFcB1,,,x,,,,x,,,,x,,,,x,
+,,,obFcB2,,,,x,,,,x,,,,x,,,,x
