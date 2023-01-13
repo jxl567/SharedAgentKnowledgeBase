@@ -134,84 +134,84 @@
 <http://PAonto.com#general> a owl:Class ;\r
    rdfs:subClassOf owl:Thing .\r
 <http://PAonto.com#none> a owl:Class ;\r
-   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_172 , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_173 , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_174 , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_175 , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_176 .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_172 a owl:Restriction ;\r
+   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_20 , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_21 , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_22 , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_23 , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_24 .\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_20 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#featConfl> ;\r
    owl:onProperty <http://PAonto.com#fprecedes> .\r
 <http://PAonto.com#featConfl> a owl:Class ;\r
-   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_183 , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_184 .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_173 a owl:Restriction ;\r
+   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_31 , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_32 .\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_21 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#featLith> ;\r
    owl:onProperty <http://PAonto.com#fprecedes> .\r
 <http://PAonto.com#featLith> a owl:Class ;\r
-   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_181 , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_182 .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_174 a owl:Restriction ;\r
+   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_29 , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_30 .\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_22 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#featIonImplant> ;\r
    owl:onProperty <http://PAonto.com#fprecedes> .\r
 <http://PAonto.com#featIonImplant> a owl:Class ;\r
-   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_180 .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_175 a owl:Restriction ;\r
+   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_28 .\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_23 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#featDiff> ;\r
    owl:onProperty <http://PAonto.com#fprecedes> .\r
 <http://PAonto.com#featDiff> a owl:Class ;\r
-   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_177 , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_178 , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_179 .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_176 a owl:Restriction ;\r
+   rdfs:subClassOf <http://PAonto.com#feature> , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_25 , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_26 , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_27 .\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_24 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#all> ;\r
    owl:onProperty <http://PAonto.com#fprecedes> .\r
 <http://PAonto.com#all> a owl:Class ;\r
    rdfs:subClassOf <http://PAonto.com#feature> .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_177 a owl:Restriction ;\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_25 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#featLith> ;\r
    owl:onProperty <http://PAonto.com#fprecedes> .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_178 a owl:Restriction ;\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_26 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#all> ;\r
    owl:onProperty <http://PAonto.com#fprecedes> .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_179 a owl:Restriction ;\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_27 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#featConfl> ;\r
    owl:onProperty <http://PAonto.com#fconflicts> .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_180 a owl:Restriction ;\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_28 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#all> ;\r
    owl:onProperty <http://PAonto.com#fprecedes> .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_181 a owl:Restriction ;\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_29 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#featIonImplant> ;\r
    owl:onProperty <http://PAonto.com#frequires> .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_182 a owl:Restriction ;\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_30 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#all> ;\r
    owl:onProperty <http://PAonto.com#fprecedes> .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_183 a owl:Restriction ;\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_31 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#all> ;\r
    owl:onProperty <http://PAonto.com#fprecedes> .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_184 a owl:Restriction ;\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_32 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#featDiff> ;\r
    owl:onProperty <http://PAonto.com#fconflicts> .\r
 <http://PAonto.com#rollout> a owl:Class ;\r
    rdfs:subClassOf <http://PAonto.com#process> .\r
 <http://PAonto.com#diffusion> a owl:Class ;\r
-   rdfs:subClassOf <http://PAonto.com#process> , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_185 .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_185 a owl:Restriction ;\r
+   rdfs:subClassOf <http://PAonto.com#process> , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_33 .\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_33 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#handling> ;\r
    owl:onProperty <http://PAonto.com#requires> .\r
 <http://PAonto.com#handling> a owl:Class ;\r
    rdfs:subClassOf <http://PAonto.com#process> .\r
 <http://PAonto.com#ionImplantation> a owl:Class ;\r
-   rdfs:subClassOf <http://PAonto.com#process> , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_186 .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_186 a owl:Restriction ;\r
+   rdfs:subClassOf <http://PAonto.com#process> , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_34 .\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_34 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#handling> ;\r
    owl:onProperty <http://PAonto.com#requires> .\r
 <http://PAonto.com#lithography> a owl:Class ;\r
-   rdfs:subClassOf <http://PAonto.com#process> , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_187 , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_188 , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_189 .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_187 a owl:Restriction ;\r
+   rdfs:subClassOf <http://PAonto.com#process> , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_35 , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_36 , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_37 .\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_35 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#handling> ;\r
    owl:onProperty <http://PAonto.com#requires> .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_188 a owl:Restriction ;\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_36 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#ionImplantation> ;\r
    owl:onProperty <http://PAonto.com#requires> .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_189 a owl:Restriction ;\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_37 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#diffusion> ;\r
    owl:onProperty <http://PAonto.com#requires> .\r
 <http://PAonto.com#buffering> a owl:Class ;\r
-   rdfs:subClassOf <http://PAonto.com#process> , _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_190 .\r
-_:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_190 a owl:Restriction ;\r
+   rdfs:subClassOf <http://PAonto.com#process> , _:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_38 .\r
+_:bnode_a1dabee3_7bd3_47eb_9995_b751a2fa08d2_38 a owl:Restriction ;\r
    owl:someValuesFrom <http://PAonto.com#handling> ;\r
    owl:onProperty <http://PAonto.com#requires> .\r
 <http://PAonto.com#conflict> a owl:Class ;\r
@@ -585,7 +585,7 @@ _:bnode_f75b02ab_06f7_4b75_bb38_49288c56e6c9_190 a owl:Restriction ;\r
    <http://PAonto.com#xCoordinate> 160.0 ;\r
    <http://PAonto.com#yCoordinate> 120.0 .\r
 <http://PAonto.com#exitHumanLocation> a <http://PAonto.com#location> , owl:NamedIndividual ;\r
-   <http://PAonto.com#xCoordinate> 120.0 ;\r
+   <http://PAonto.com#xCoordinate> 10.0 ;\r
    <http://PAonto.com#yCoordinate> 10.0 .\r
 <http://PAonto.com#exitPartLocation> a <http://PAonto.com#location> , owl:NamedIndividual ;\r
    <http://PAonto.com#xCoordinate> 6.0 ;\r

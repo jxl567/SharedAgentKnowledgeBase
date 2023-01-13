@@ -1,0 +1,17 @@
+meta,tbox,,,,,,,,,,,
+,,,,,,,,,,,,
+,,a,,rdfs:subClassOf,,rdfs:subClassOf,,rdfs:subClassOf,,rdfs:subClassOf,,rdfs:subClassOf
+,,rdfs:Class,,:feature,,:process,,:resource,,:specification,,:general
+,,specification,,none,,rollout,,lastResource,,specTypeA,,size
+,,capability,,all,,diffusion,,resDiff,,specTypeB,,location
+,,feature,,featDiff,,ionImplantation,,resIonImplant,,,,processName
+,,product,,featIonImplant,,lithography,,resLith,,,,
+,,process,,featLith,,handling,,resHandl,,,,
+,,resource,,featConfl,,buffering,,resBuff,,,,
+,,objectiveFunction,,,,conflict,,resConfl,,,,
+,,performance,,,,initialize,,,,,,
+,,location,,,,,,,,,,
+,,processExecution,,,,,,,,,,
+,,proposalGroup,,,,,,,,,,
+,,coefficient,,,,,,,,,,
+,,general,,,,,,,,,,
