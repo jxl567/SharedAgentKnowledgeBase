@@ -11,15 +11,16 @@ router = APIRouter(
     prefix="/initialization/general",
     tags=["Initialization"])
 
-getGeneralName = lambda element: getValue(element, "general")
+getLocatonName = lambda element: getValue(element, "locType")
+getProcessName = lambda element: getValue(element, "processName")
 
 def implementCoordinates(coordinates, generalDict={}):
     for element in coordinates["results"]["bindings"]:
 
-        generalName = getGeneralName(element)
+        locationName = getLocatonName(element)
 
-        if generalName not in generalDict.keys():
-            generalDict[generalName] = {
+        if locationName not in generalDict.keys():
+            generalDict[locationName] = {
                 "x": float(element["xCoordinate"]["value"]),
                 "y": float(element["yCoordinate"]["value"])
             }
@@ -30,8 +31,8 @@ def implementProcessNames(processNames, generalDict):
     print(processNames)
     processNamesList = []
     for element in processNames["results"]["bindings"]:
-        generalName = getGeneralName(element)
-        processNamesList.append(generalName)
+        processName = getProcessName(element)
+        processNamesList.append(processName)
         #processNamesList.append(element)
     generalDict["processNames"] = processNamesList
     return generalDict
@@ -39,6 +40,7 @@ def implementProcessNames(processNames, generalDict):
 @router.get("/")
 def getGeneral():
     coordinates = runSelectQuery(readQuery("getGeneralCoordinates", queryDIR))
+    print(coordinates)
     processNames = runSelectQuery(readQuery("getGeneralProcessNames", queryDIR))
 
     generalDict = implementCoordinates(coordinates)

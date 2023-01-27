@@ -1,8 +1,0 @@
-func,abox,,,,
-,,,,,
-,,,,:xCoordinate,:yCoordinate
-,,,,^^xsd:float,^^xsd:float
-,,simulationSize,,160,120
-,,exitHumanLocation,,10,10
-,,exitPartLocation,,6,10
-,,storageBufferLocation,,142,60

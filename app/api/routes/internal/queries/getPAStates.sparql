@@ -1,5 +1,5 @@
 SELECT DISTINCT ?spec ?deadline ?feat ?status ?process ?res ?startTime ?endTime WHERE {
-	?spec a/rdfs:subClassOf* :specification . 
+	?spec a/rdfs:* :specification .
 	?spec :defines ?feat ; 
 		:deadline ?deadline;
 	OPTIONAL{

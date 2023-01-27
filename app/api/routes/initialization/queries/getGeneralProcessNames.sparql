@@ -1,3 +1,3 @@
-SELECT DISTINCT ?general WHERE {
-    ?general a/rdfs:subClassOf* :processName.
+SELECT ?processName WHERE {
+   ?processName a :general
 }
