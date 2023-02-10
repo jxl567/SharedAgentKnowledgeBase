@@ -17,7 +17,10 @@ def changeValues(query, data):
     
     for key in data:
         if type(data[key]) == str:
-            query = query.replace(format(key), ":"+data[key])
+            if key == "status":
+                query = query.replace(format(key), "'" + data[key] + "'")
+            else:
+                query = query.replace(format(key), ":"+data[key])
         elif isinstance(data[key],dict):
             query = changeValues(query, data[key])
         elif type(data[key]) == list:
@@ -30,13 +33,17 @@ def changeValues(query, data):
 
 def createQuery(baseQuery, data):
     query = changeValues(baseQuery,data)
-    return nameSpaces + query 
+    return nameSpaces + query
+
+def createQueryFromFile(queryName, directory):
+    with open(directory +"/"+ queryName+".sparql") as file:
+        baseQuery = file.read()
+        return createQuery(baseQuery)
 
 def createQueryFromFile(queryName, directory, data):
     with open(directory +"/"+ queryName+".sparql") as file:
         baseQuery = file.read()
         return createQuery(baseQuery,data)
-
 
 def readQuery(queryName, directory):
     with open(directory +"/"+ queryName+".sparql") as file:

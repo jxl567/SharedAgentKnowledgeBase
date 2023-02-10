@@ -85,3 +85,10 @@ def getStatus(resource: str):
     currentState = getCurrentState(resource)
     history = getHistory(resource)
     return { "active": active, "history": history, "currentState": currentState, "performance": performanceDict}
+
+
+@router.get("/updateStatus/{resource}/{status}")
+def updateStatus(resource: str, status: str):
+    queryRun = createQueryFromFile("updateResourceStatus", queryDIR, {"resource": "P" + resource, "status": status})
+    print(queryRun)
+    return runUpdateQuery(queryRun)

@@ -1,0 +1,16 @@
+DELETE{
+    ?proc :hasStatus ?status;
+          :accumulatedRuntime ?accum;
+          :currentRuntime ?curr;
+          :uptime ?upt;
+}INSERT{
+    ?proc :hasStatus "idle";
+          :accumulatedRuntime 0.0;
+          :currentRuntime     0.0;
+          :uptime             0.0.
+}WHERE{
+    ?proc :hasStatus ?status;
+          :accumulatedRuntime ?accum;
+          :currentRuntime ?curr;
+          :uptime ?upt.
+}

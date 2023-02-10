@@ -235,7 +235,6 @@ def buildOntologyFromCSV(fileName):
 
 
         for element in file_names:
-            print(csv_data[element][0][0])
             if csv_data[element][0][0] == "matrix":
                 onto = matrix_into_onto(csv_data[element], onto, ontoDict)
             elif csv_data[element][0][0] == "metamatrix":
