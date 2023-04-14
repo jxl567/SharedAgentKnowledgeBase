@@ -1,0 +1,3 @@
+SELECT ?execution WHERE {
+    ?execution :hasProcessExecution <executionID>.
+}

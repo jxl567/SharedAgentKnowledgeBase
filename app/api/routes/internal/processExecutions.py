@@ -1,4 +1,4 @@
-from models.executionModels import ExecutionProposal, CompleteExecutionErrored, CompleteExecutionProposalSuccess
+from models.executionModels import ExecutionPlan, ExecutionProposal, CompleteExecutionErrored, CompleteExecutionProposalSuccess
 from tools.createQuery import createQueryFromFile
 from tools.runQuery import runUpdateQuery, runSelectQuery
 
@@ -12,6 +12,19 @@ queryDIR = baseDIR+"/routes/internal/queries/"
 router = APIRouter(
     prefix="/processExecutions",
     tags=["processExecutions"])
+
+@router.get("/checkID/{executionID}")
+def checkID(executionID: str):
+    query = createQueryFromFile("checkExecutionID", queryDIR,{"executionID": executionID})
+    if len(runSelectQuery(query)["results"]["bindings"]) != 0:
+        return "Exist"
+    else:
+        return "Does not exist"
+
+@router.post("/addExecutionPlan")
+def postAddExecutionPlan(data: ExecutionPlan):
+    queryAdd = createQueryFromFile("addExecutionPlan", queryDIR,{"data": data.dict()})
+    return runUpdateQuery(queryAdd)
 
 
 @router.post("/addProposal")

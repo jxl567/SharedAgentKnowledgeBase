@@ -17,7 +17,7 @@ def changeValues(query, data):
     
     for key in data:
         if type(data[key]) == str:
-            if key == "status":
+            if key == "status" or key == "resource":
                 query = query.replace(format(key), "'" + data[key] + "'")
             else:
                 query = query.replace(format(key), ":"+data[key])

@@ -1,0 +1,9 @@
+INSERT DATA{
+    <partName> :hasProcessExecution <executionID>.
+    <executionID> a :processExecution;
+          :hasStatus "planned";
+          :runsOnResource <resource>;
+          :runsProcess "";
+          :plannedStartTime <plannedStartTime>;
+          :plannedEndTime <plannedEndTime>.
+}

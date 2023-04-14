@@ -3,6 +3,13 @@ from datetime import datetime
 
 from pydantic import BaseModel
 
+class ExecutionPlan(BaseModel):
+    executionID: str
+    partName: str
+    resource: str
+    plannedStartTime: int
+    plannedEndTime: int
+
 class ExecutionProposal(BaseModel):
     resource: str
     process: str
