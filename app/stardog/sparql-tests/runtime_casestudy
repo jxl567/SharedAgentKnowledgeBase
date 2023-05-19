@@ -1,0 +1,275 @@
+prefix : 		<http://PAonto.com#> 
+prefix owl: 	<http://www.w3.org/2002/07/owl#> 
+prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
+prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
+prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+SELECT ?execution ?resource ?proc ?spec ?status ?plannedStartTime ?plannedEndTime{
+  ?execution :runsOnResource ?resource;
+      :runsProcess ?proc;
+      :hasStatus ?status;
+      :plannedStartTime ?plannedStartTime;
+      :plannedEndTime ?plannedEndTime.
+  ?spec :hasProcessExecution ?execution.
+}
+
+prefix : 		<http://PAonto.com#> 
+prefix owl: 	<http://www.w3.org/2002/07/owl#> 
+prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
+prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
+prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+SELECT ?execution ?spec {
+  ?spec :hasProcessExecution ?execution.
+}
+
+SELECT ?execution ?resource ?proc ?spec ?status ?plannedStartTime ?plannedEndTime{
+  ?execution :runsOnResource ?resource;
+      :runsProcess ?proc;
+      :hasStatus ?status;
+      :plannedStartTime ?plannedStartTime;
+      :plannedEndTime ?plannedEndTime;
+      :realStartTime ?realStartTime;
+      :realEndTime ?realEndTime.
+  ?spec :hasProcessExecution ?execution.
+}
+
+prefix : 		<http://PAonto.com#> 
+prefix owl: 	<http://www.w3.org/2002/07/owl#> 
+prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
+prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
+prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+DELETE {
+  ?spec :hasProcessExecution "http://PAonto.com#smallOrder1_Part4D3".
+} WHERE {
+  ?spec :hasProcessExecution "http://PAonto.com#smallOrder1_Part4D3".
+}
+
+DELETE {
+  ?proc :hasStatus "planned".
+} WHERE {
+  ?proc :hasStatus "planned".
+}
+
+prefix : 		<http://PAonto.com#> 
+prefix owl: 	<http://www.w3.org/2002/07/owl#> 
+prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
+prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
+prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+SELECT ?status ?resource ?process ?startTime ?endTime
+WHERE {
+  :PD1_tick300 :hasStatus ?status;
+             :runsOnResource ?resource;
+             :runsProcess ?process;
+             :plannedStartTime ?startTime;
+             :plannedEndTime ?endTime.
+}
+
+prefix : 		<http://PAonto.com#> 
+prefix owl: 	<http://www.w3.org/2002/07/owl#> 
+prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
+prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
+prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+INSERT DATA{
+    :part3 :hasProcessExecution :PD1_tick300.
+    :PD1_tick300 a :processExecution;
+          :hasStatus "planned";
+          :runsOnResource "D1";
+          :runsProcess "PD2";
+          :plannedStartTime 300;
+          :plannedEndTime 450.
+}
+
+
+
+SELECT ?predicate ?object
+WHERE {
+  :test02 ?predicate ?object
+}
+
+INSERT DATA{ :test02 a :specA3.}
+
+INSERT DATA{ :test02 a :specA3;
+      :defines :start, :FD1, :end;
+      :hasObjectiveFunction [
+          a :objectiveFunction;
+          :hasCoefficient [
+              :hasValue "5.0"^^xsd:float;
+              :coefficientFor "duration"^^xsd:str
+          ];
+          :hasCoefficient [
+              :hasValue "1.0"^^xsd:float;
+              :coefficientFor "quality"^^xsd:str
+          ];
+          :hasCoefficient [
+              :hasValue "3.0"^^xsd:float;
+              :coefficientFor "costs"^^xsd:str
+          ];
+          :hasCoefficient [
+              :hasValue "2.0"^^xsd:float;
+              :coefficientFor "emissions"^^xsd:str
+          ]
+      ];
+      :deadline "2023-04-07T12:33:38.698000+00:00"^^xsd:dateTime;
+      :hasPriority "0.0"^^xsd:float.}
+
+  SELECT DISTINCT ?spec WHERE {
+        ?spec a/rdfs:subClassOf* :specification. 
+        }
+
+
+
+INSERT DATA{
+    "part0" :hasProcessExecution "D1_tick50".
+    "D1_tick50" a :processExecution;
+          :hasStatus "planned";
+          :runsOnResource "D1";
+          :runsProcess "PD1";
+          :plannedStartTime 50;
+          :plannedEndTime 200;
+}
+
+DELETE { 
+  ?res :isActive ?active.
+} INSERT { 
+  ?res :isActive false.
+} WHERE {
+  ?res :isActive ?active.
+}
+
+DELETE { 
+  ?res :isActive false.
+} INSERT { 
+  ?res :isActive true.
+} WHERE {
+  ?res :isActive false.
+}
+
+prefix : 		<http://PAonto.com#> 
+prefix owl: 	<http://www.w3.org/2002/07/owl#> 
+prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
+prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
+prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+SELECT DISTINCT ?res ?active WHERE {
+	?res         :isActive ?active.
+} ORDER BY ?res ?proc 
+
+          :accumulatedRuntime ?accum;
+          :currentRuntime     ?curr;
+          :uptime             ?upt.
+           
+prefix : 		<http://PAonto.com#> 
+prefix owl: 	<http://www.w3.org/2002/07/owl#> 
+prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
+prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
+prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+DELETE{
+    ?proc :hasStatus ?status;
+          :accumulatedRuntime ?accum;
+          :currentRuntime ?curr;
+          :uptime ?upt;
+}INSERT{
+    ?proc :hasStatus "idle";
+          :accumulatedRuntime 0.0;
+          :currentRuntime     0.0;
+          :uptime             0.0.
+}WHERE{
+    ?proc :hasStatus ?status;
+          :accumulatedRuntime ?accum;
+          :currentRuntime ?curr;
+          :uptime ?upt.
+}
+
+prefix : 		<http://PAonto.com#> 
+prefix owl: 	<http://www.w3.org/2002/07/owl#> 
+prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
+prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
+prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+DELETE {
+  ?proc :hasStatus "planned".
+} WHERE {
+  ?proc :hasStatus "planned".
+}
+
+DELETE {
+  ?proc :hasStatus "running".
+} INSERT {
+  ?proc :hasStatus "idle".
+} WHERE {
+  ?proc :hasStatus "running".
+}
+
+prefix : 		<http://PAonto.com#> 
+prefix owl: 	<http://www.w3.org/2002/07/owl#> 
+prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
+prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
+prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+SELECT DISTINCT ?res ?proc ?status ?uptime ?accumulatedRuntime ?currentRunTime WHERE {
+  ?res          :capableOf ?proc.
+	?proc         :hasStatus ?status;
+                :uptime ?uptime; 
+                :accumulatedRuntime ?accumulatedRuntime;
+                :currentRuntime ?currentRunTime;
+} ORDER BY ?res
+
+prefix : 		<http://PAonto.com#> 
+prefix owl: 	<http://www.w3.org/2002/07/owl#> 
+prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
+prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
+prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+DELETE { :PD1 :hasStatus ?r }
+INSERT { :PD1 :hasStatus :asdfwe }
+WHERE  { :PD1 :hasStatus ?r. }
+
+
+
+
+
+
+prefix : 		<http://PAonto.com#> 
+prefix owl: 	<http://www.w3.org/2002/07/owl#> 
+prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
+prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
+prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+SELECT DISTINCT ?res ?proc ?status ?upt ?curr ?WHERE {
+  ?res          :capableOf ?proc.
+	?proc         :hasStatus ?status;
+                :uptime ?upt;
+                :currentRuntime ?curr.
+} ORDER BY ?res
+
+
+
+
+SELECT DISTINCT ?res ?proc ?active ?cost ?energyCostRate ?materialCostRate ?emissions ?quality ?duration WHERE {
+	?res         :capableOf ?proc;
+                 :isActive ?active.
+	?proc        :expectedPerformance ?performance.
+    ?performance :costs ?cost;
+                 :energyCostRate ?energyCostRate;
+                 :materialCostRate ?materialCostRate;
+                 :emissions ?emissions;
+                 :quality ?quality;
+                 :duration ?duration.
+} ORDER BY ?res ?proc 
+
+
+
+prefix : 		<http://PAonto.com#> 
+prefix owl: 	<http://www.w3.org/2002/07/owl#> 
+prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
+prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
+prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+SELECT DISTINCT ?res ?active  WHERE {
+	?res         :isActive ?active.
+} ORDER BY ?res
