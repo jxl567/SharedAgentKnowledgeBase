@@ -1,7 +1,7 @@
 SELECT DISTINCT ?pe ?resource ?process ?feature ?startTime ?endTime {
     <spec> :hasProcessExecution ?pe . 
     ?pe :runsProcess ?process;
-        :hasStatus "successfull";
+        :hasStatus "successful";
         :realStartTime ?startTime;
         :realEndTime ?endTime;
         :runsOnResource ?resource.

@@ -3,7 +3,7 @@ SELECT DISTINCT (SUM(?quality) as ?totalQuality)
                 (SUM(?emissions) as ?totalEmissions)
  WHERE
 {
-    ?PE :runsOnResource <resource>;
+    ?PE :*.sparql <resource>;
         :realPerformance [
             :emissions ?emissions;
             :costs ?costs;

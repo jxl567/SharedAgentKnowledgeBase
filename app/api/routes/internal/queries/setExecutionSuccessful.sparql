@@ -1,6 +1,6 @@
 DELETE{<processExecution> :hasStatus "running"}
 INSERT{
-    <processExecution> :hasStatus "successfull";
+    <processExecution> :hasStatus "successful";
           :realStartTime <realStartTime>^^xsd:datetime;
           :realEndTime <realEndTime>^^xsd:datetime;
           :realPerformance [
@@ -11,4 +11,4 @@ INSERT{
  }WHERE{
      <processExecution> :hasStatus ?status
  }
- #TODO fix error wth query
+ #TODO fix error wth quRry

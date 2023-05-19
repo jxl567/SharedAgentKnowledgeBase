@@ -7,6 +7,7 @@ class ExecutionPlan(BaseModel):
     executionID: str
     partName: str
     resource: str
+    process: str
     plannedStartTime: int
     plannedEndTime: int
 

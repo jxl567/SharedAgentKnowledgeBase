@@ -19,13 +19,20 @@ def checkID(executionID: str):
     if len(runSelectQuery(query)["results"]["bindings"]) != 0:
         return "Exist"
     else:
-        return "Does not exist"
+        return "Null"
 
 @router.post("/addExecutionPlan")
 def postAddExecutionPlan(data: ExecutionPlan):
     queryAdd = createQueryFromFile("addExecutionPlan", queryDIR,{"data": data.dict()})
     return runUpdateQuery(queryAdd)
 
+#def postUpdateExecutionPlan(data:)
+
+@router.get("/updateProcessExecution/{executionID}/{status}/{realStartTime}/{realEndTime}")
+def updateProcessExecution(resource: str, status: str):
+    queryRun = createQueryFromFile("updateResourceStatus", queryDIR, {"resource": "P" + resource, "status": status})
+    print(queryRun)
+    return runUpdateQuery(queryRun)
 
 @router.post("/addProposal")
 def postAddProposal(data: ExecutionProposal, response: Response):
@@ -67,8 +74,8 @@ def postExecutionRunning(processExecutionId: str, response:Response):
     return runUpdateQuery(queryRun)
 
 
-@router.post("/executionSuccessfull/{processExecutionId}")
-def postExecutionSuccessfull(processExecutionId: str,data: CompleteExecutionProposalSuccess,  response: Response):
+@router.post("/executionSuccessful/{processExecutionId}")
+def postExecutionSuccessful(processExecutionId: str,data: CompleteExecutionProposalSuccess,  response: Response):
     queryCheck = createQueryFromFile("checkExecutionCompletable", queryDIR, {"processExecution": processExecutionId})
     errors = runSelectQuery(queryCheck)
 
@@ -76,7 +83,7 @@ def postExecutionSuccessfull(processExecutionId: str,data: CompleteExecutionProp
         response.status_code = 403
         return [x["error"]["value"] for x in errors["results"]["bindings"]]
     
-    queryComplete = createQueryFromFile("setExecutionSuccessfull", queryDIR, {"data": data.dict(), "processExecution": processExecutionId})
+    queryComplete = createQueryFromFile("setExecutionSuccessful", queryDIR, {"data": data.dict(), "processExecution": processExecutionId})
     print(queryComplete)
     return runUpdateQuery(queryComplete) 
 

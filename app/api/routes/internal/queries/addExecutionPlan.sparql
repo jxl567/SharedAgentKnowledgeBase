@@ -3,7 +3,7 @@ INSERT DATA{
     <executionID> a :processExecution;
           :hasStatus "planned";
           :runsOnResource <resource>;
-          :runsProcess "";
+          :runsProcess <process>;
           :plannedStartTime <plannedStartTime>;
           :plannedEndTime <plannedEndTime>.
 }

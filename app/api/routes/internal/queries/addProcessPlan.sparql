@@ -1,0 +1,9 @@
+INSERT DATA{
+    <specification> :hasProcessExecution <PEID>.
+    <PEID> a :processExecution;
+          :hasStatus "planned";
+          :runsOnResource <resource>;
+          :runsProcess <process>;
+          :plannedStartTime <plannedStartTime>;
+          :plannedEndTime <plannedEndTime>;
+}

@@ -1,3 +1,0 @@
-DELETE { <resource> :hasStatus ?r }
-INSERT { <resource> :hasStatus <status> }
-WHERE  { <resource> :hasStatus ?r. }

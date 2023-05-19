@@ -37,7 +37,7 @@ def getActive(resource:str):
 
 @router.get("/performance/{resource}")
 def getRAPerformance(resource:str):
-    query = createQueryFromFile("getTotalRAPerformance",queryDIR, {"resource": resource})
+    query = createQueryFromFile("*.sparql",queryDIR, {"resource": resource})
     performances =  runSelectQuery(query)["results"]["bindings"]
     resultDict = {}
     for element in performances:
@@ -85,10 +85,3 @@ def getStatus(resource: str):
     currentState = getCurrentState(resource)
     history = getHistory(resource)
     return { "active": active, "history": history, "currentState": currentState, "performance": performanceDict}
-
-
-@router.get("/updateStatus/{resource}/{status}")
-def updateStatus(resource: str, status: str):
-    queryRun = createQueryFromFile("updateResourceStatus", queryDIR, {"resource": "P" + resource, "status": status})
-    print(queryRun)
-    return runUpdateQuery(queryRun)
