@@ -10,7 +10,6 @@ SELECT ?execution ?resource ?proc ?spec ?status ?plannedStartTime ?plannedEndTim
       :hasStatus ?status;
       :plannedStartTime ?plannedStartTime;
       :plannedEndTime ?plannedEndTime.
-  ?spec :hasProcessExecution ?execution.
 }
 
 prefix : 		<http://PAonto.com#> 
@@ -18,6 +17,39 @@ prefix owl: 	<http://www.w3.org/2002/07/owl#>
 prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
 prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
 prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+SELECT ?execution ?status {
+  ?execution :runsOnResource ?resource;
+      :runsProcess ?proc;
+      :hasStatus ?status;
+      :plannedStartTime ?plannedStartTime;
+      :plannedEndTime ?plannedEndTime.
+}
+
+SELECT ?execution ?status WHERE {
+    ?execution :hasProcessExecution :smallOrder1_Part0D2.
+} 
+
+prefix : 		<http://PAonto.com#> 
+prefix owl: 	<http://www.w3.org/2002/07/owl#> 
+prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
+prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
+prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+SELECT  ?status 
+WHERE{ 
+        :smallOrder1_Part0D2 
+        :hasStatus ?status. 
+}
+
+
+SELECT ?execution ?status {
+    ?execution :hasProcessExecution :smallOrder1_Part0D2.
+} 
+
+SELECT ?execution WHERE {
+    ?execution :hasProcessExecution "http://PAonto.com#smallOrder1_Part0D3".
+}
 
 SELECT ?execution ?spec {
   ?spec :hasProcessExecution ?execution.

@@ -13,26 +13,29 @@ router = APIRouter(
     prefix="/processExecutions",
     tags=["processExecutions"])
 
-@router.get("/checkID/{executionID}")
+@router.get("/checkIDExists/{executionID}")
 def checkID(executionID: str):
-    query = createQueryFromFile("checkExecutionID", queryDIR,{"executionID": executionID})
+    query = createQueryFromFile("checkExecutionExists", queryDIR,{"executionID": executionID})
     if len(runSelectQuery(query)["results"]["bindings"]) != 0:
-        return "Exist"
+        return "exists"
     else:
-        return "Null"
+        return "null"
+
+@router.get("/checkIDStatus/{executionID}")
+def checkID(executionID: str):
+    query = createQueryFromFile("checkExecutionStatus", queryDIR,{"executionID": executionID})
+    value = runSelectQuery(query)['results']['bindings'][0]['status']['value']
+    if value == 'planned':
+        return 'planned'
+    elif value == 'running':
+        return 'running'
+    elif value == 'completed':
+        return 'completed'
 
 @router.post("/addExecutionPlan")
 def postAddExecutionPlan(data: ExecutionPlan):
     queryAdd = createQueryFromFile("addExecutionPlan", queryDIR,{"data": data.dict()})
     return runUpdateQuery(queryAdd)
-
-#def postUpdateExecutionPlan(data:)
-
-@router.get("/updateProcessExecution/{executionID}/{status}/{realStartTime}/{realEndTime}")
-def updateProcessExecution(resource: str, status: str):
-    queryRun = createQueryFromFile("updateResourceStatus", queryDIR, {"resource": "P" + resource, "status": status})
-    print(queryRun)
-    return runUpdateQuery(queryRun)
 
 @router.post("/addProposal")
 def postAddProposal(data: ExecutionProposal, response: Response):
@@ -61,16 +64,18 @@ def postSelectProposal(processExecutionId: str, response: Response):
     return runUpdateQuery(querySelect) 
 
 
-@router.post("/executionRunning/{processExecutionId}")
+@router.get("/executionRunning/{processExecutionId}")
 def postExecutionRunning(processExecutionId: str, response:Response):
     queryCheck =  createQueryFromFile("checkExecutionRunnable", queryDIR, {"processExecution": processExecutionId})
     errors = runSelectQuery(queryCheck)
-
+    print(errors)
     if len(errors["results"]["bindings"]) != 0:
         response.status_code = 403
         return [x["error"]["value"] for x in errors["results"]["bindings"]]
     
     queryRun =  createQueryFromFile("setExecutionRunning", queryDIR, {"processExecution": processExecutionId})
+    print(queryRun)
+    print("jonghan1")
     return runUpdateQuery(queryRun)
 
 
