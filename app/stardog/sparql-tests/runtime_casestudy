@@ -4,12 +4,13 @@ prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
 prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
 prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
 
-SELECT ?execution ?resource ?proc ?spec ?status ?plannedStartTime ?plannedEndTime{
+SELECT ?execution ?resource ?proc ?status ?plannedStartTime ?plannedEndTime ?stayInterval{
   ?execution :runsOnResource ?resource;
       :runsProcess ?proc;
       :hasStatus ?status;
       :plannedStartTime ?plannedStartTime;
-      :plannedEndTime ?plannedEndTime.
+      :plannedEndTime ?plannedEndTime;
+      :stayInterval ?stayInterval.   
 }
 
 prefix : 		<http://PAonto.com#> 
@@ -18,12 +19,24 @@ prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
 prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
 prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
 
-SELECT ?execution ?status {
+SELECT ?execution ?resource ?proc ?status ?plannedStartTime ?plannedEndTime ?realStartTime ?realEndTime{
   ?execution :runsOnResource ?resource;
       :runsProcess ?proc;
       :hasStatus ?status;
       :plannedStartTime ?plannedStartTime;
-      :plannedEndTime ?plannedEndTime.
+      :plannedEndTime ?plannedEndTime;
+      :realStartTime ?realStartTime;
+      :realEndTime ?realEndTime;
+}
+
+prefix : 		<http://PAonto.com#> 
+prefix owl: 	<http://www.w3.org/2002/07/owl#> 
+prefix rdf: 	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> 
+prefix rdfs: 	<http://www.w3.org/2000/01/rdf-schema#> 
+prefix xsd: 	<http://www.w3.org/2001/XMLSchema#> 
+
+SELECT ?execution WHERE {
+    ?execution :hasProcessExecution smallOrder1_Part7I2
 }
 
 SELECT ?execution ?status WHERE {

@@ -10,6 +10,7 @@ class ExecutionPlan(BaseModel):
     process: str
     plannedStartTime: int
     plannedEndTime: int
+    stayInterval: int
 
 class ExecutionProposal(BaseModel):
     resource: str
@@ -24,6 +25,11 @@ class Performance(BaseModel):
     emissions: float
     quality: Optional[float]
     costs: float
+
+class CompleteExecutionSuccess(BaseModel):
+    executionID: str
+    realStartTime: int
+    realEndTime: int
 
 class CompleteExecutionProposalSuccess(BaseModel):
     performance: Performance

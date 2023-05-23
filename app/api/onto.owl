@@ -137,19 +137,7 @@
 <owl:DatatypeProperty rdf:about="#deadline">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <rdfs:domain rdf:resource="#specification"/>
-  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-</owl:DatatypeProperty>
-
-<owl:DatatypeProperty rdf:about="#realStartTime">
-  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-  <rdfs:domain rdf:resource="#processExecution"/>
-  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-</owl:DatatypeProperty>
-
-<owl:DatatypeProperty rdf:about="#realEndTime">
-  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-  <rdfs:domain rdf:resource="#processExecution"/>
-  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
 </owl:DatatypeProperty>
 
 <owl:DatatypeProperty rdf:about="#duration">
@@ -203,13 +191,31 @@
 <owl:DatatypeProperty rdf:about="#plannedStartTime">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <rdfs:domain rdf:resource="#processExecution"/>
-  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
 </owl:DatatypeProperty>
 
 <owl:DatatypeProperty rdf:about="#plannedEndTime">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <rdfs:domain rdf:resource="#processExecution"/>
-  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#stayInterval">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#processExecution"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#realStartTime">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#processExecution"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#realEndTime">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#processExecution"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
 </owl:DatatypeProperty>
 
 <owl:DatatypeProperty rdf:about="#hasErrorMessage">
@@ -234,24 +240,6 @@
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <rdfs:domain rdf:resource="#coefficient"/>
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-</owl:DatatypeProperty>
-
-<owl:DatatypeProperty rdf:about="#accumulatedRuntime">
-  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-  <rdfs:domain rdf:resource="#processExecution"/>
-  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
-</owl:DatatypeProperty>
-
-<owl:DatatypeProperty rdf:about="#currentRuntime">
-  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-  <rdfs:domain rdf:resource="#processExecution"/>
-  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
-</owl:DatatypeProperty>
-
-<owl:DatatypeProperty rdf:about="#uptime">
-  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-  <rdfs:domain rdf:resource="#processExecution"/>
-  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
 </owl:DatatypeProperty>
 
 <owl:Class rdf:about="#specification">
@@ -598,9 +586,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </rollout>
 
 <diffusion rdf:about="#PD1">
@@ -610,9 +595,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </diffusion>
 
 <diffusion rdf:about="#PD2">
@@ -622,9 +604,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </diffusion>
 
 <diffusion rdf:about="#PD3">
@@ -634,9 +613,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </diffusion>
 
 <diffusion rdf:about="#PD4">
@@ -646,9 +622,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </diffusion>
 
 <diffusion rdf:about="#PD5">
@@ -658,9 +631,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </diffusion>
 
 <ionImplantation rdf:about="#PI1">
@@ -670,9 +640,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">running</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </ionImplantation>
 
 <ionImplantation rdf:about="#PI2">
@@ -682,9 +649,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </ionImplantation>
 
 <ionImplantation rdf:about="#PI3">
@@ -694,9 +658,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </ionImplantation>
 
 <lithography rdf:about="#PL1">
@@ -706,9 +667,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </lithography>
 
 <lithography rdf:about="#PL2">
@@ -718,9 +676,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </lithography>
 
 <handling rdf:about="#PH1">
@@ -729,9 +684,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">running</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </handling>
 
 <handling rdf:about="#PH2">
@@ -740,9 +692,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </handling>
 
 <handling rdf:about="#PH3">
@@ -751,9 +700,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </handling>
 
 <handling rdf:about="#PH4">
@@ -762,9 +708,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </handling>
 
 <handling rdf:about="#PH5">
@@ -773,9 +716,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </handling>
 
 <handling rdf:about="#PH6">
@@ -784,9 +724,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </handling>
 
 <buffering rdf:about="#PENB">
@@ -797,9 +734,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </buffering>
 
 <buffering rdf:about="#PEXB">
@@ -810,9 +744,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </buffering>
 
 <buffering rdf:about="#PB1">
@@ -824,9 +755,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </buffering>
 
 <buffering rdf:about="#PB2">
@@ -838,9 +766,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </buffering>
 
 <buffering rdf:about="#PB3">
@@ -852,9 +777,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </buffering>
 
 <buffering rdf:about="#PB4">
@@ -866,9 +788,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </buffering>
 
 <buffering rdf:about="#PB5">
@@ -880,9 +799,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </buffering>
 
 <conflict rdf:about="#PC1">
@@ -892,9 +808,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </conflict>
 
 <system rdf:about="#PSYS">
@@ -902,9 +815,6 @@
   <hasStatus rdf:datatype="http://www.w3.org/2001/XMLSchema#string">idle</hasStatus>
   <realStartTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realStartTime>
   <realEndTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-12-31T23:59:59</realEndTime>
-  <accumulatedRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</accumulatedRuntime>
-  <currentRuntime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</currentRuntime>
-  <uptime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</uptime>
 </system>
 
 <initialize rdf:about="#initPA">
@@ -1275,8 +1185,8 @@
 
 <resHandl rdf:about="#H1">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-  <capableOf rdf:resource="#PH1"/>
   <capableOf rdf:resource="#initPA"/>
+  <capableOf rdf:resource="#PH1"/>
   <neighbours rdf:resource="#B1"/>
   <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
 </resHandl>
@@ -1315,8 +1225,8 @@
 <resHandl rdf:about="#H6">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
   <capableOf rdf:resource="#PH6"/>
-  <neighbours rdf:resource="#B5"/>
   <neighbours rdf:resource="#B3"/>
+  <neighbours rdf:resource="#B5"/>
   <isActive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isActive>
 </resHandl>
 
@@ -1423,34 +1333,34 @@
 
 <objectiveFunction rdf:about="#obFcA1">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  <hasCoefficient rdf:resource="#durationA1"/>
   <hasCoefficient rdf:resource="#emissionsA1"/>
   <hasCoefficient rdf:resource="#qualityA1"/>
-  <hasCoefficient rdf:resource="#durationA1"/>
   <hasCoefficient rdf:resource="#costsA1"/>
 </objectiveFunction>
 
 <objectiveFunction rdf:about="#obFcA2">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-  <hasCoefficient rdf:resource="#costsA2"/>
-  <hasCoefficient rdf:resource="#durationA1"/>
   <hasCoefficient rdf:resource="#emissionsA2"/>
+  <hasCoefficient rdf:resource="#costsA2"/>
   <hasCoefficient rdf:resource="#qualityA2"/>
+  <hasCoefficient rdf:resource="#durationA1"/>
 </objectiveFunction>
 
 <objectiveFunction rdf:about="#obFcB1">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  <hasCoefficient rdf:resource="#qualityB1"/>
+  <hasCoefficient rdf:resource="#emissionsB1"/>
   <hasCoefficient rdf:resource="#costsB1"/>
   <hasCoefficient rdf:resource="#durationA1"/>
-  <hasCoefficient rdf:resource="#emissionsB1"/>
-  <hasCoefficient rdf:resource="#qualityB1"/>
 </objectiveFunction>
 
 <objectiveFunction rdf:about="#obFcB2">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-  <hasCoefficient rdf:resource="#emissionsB2"/>
-  <hasCoefficient rdf:resource="#qualityB2"/>
-  <hasCoefficient rdf:resource="#durationA1"/>
   <hasCoefficient rdf:resource="#costsB2"/>
+  <hasCoefficient rdf:resource="#durationA1"/>
+  <hasCoefficient rdf:resource="#qualityB2"/>
+  <hasCoefficient rdf:resource="#emissionsB2"/>
 </objectiveFunction>
 
 <coefficient rdf:about="#costsA1">

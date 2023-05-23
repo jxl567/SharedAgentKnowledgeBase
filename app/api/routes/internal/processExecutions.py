@@ -1,4 +1,4 @@
-from models.executionModels import ExecutionPlan, ExecutionProposal, CompleteExecutionErrored, CompleteExecutionProposalSuccess
+from models.executionModels import ExecutionPlan, ExecutionProposal, CompleteExecutionErrored, CompleteExecutionProposalSuccess, CompleteExecutionSuccess
 from tools.createQuery import createQueryFromFile
 from tools.runQuery import runUpdateQuery, runSelectQuery
 
@@ -14,7 +14,7 @@ router = APIRouter(
     tags=["processExecutions"])
 
 @router.get("/checkIDExists/{executionID}")
-def checkID(executionID: str):
+def checkIDExists(executionID: str):
     query = createQueryFromFile("checkExecutionExists", queryDIR,{"executionID": executionID})
     if len(runSelectQuery(query)["results"]["bindings"]) != 0:
         return "exists"
@@ -22,15 +22,18 @@ def checkID(executionID: str):
         return "null"
 
 @router.get("/checkIDStatus/{executionID}")
-def checkID(executionID: str):
+def checkIDStatus(executionID: str):
     query = createQueryFromFile("checkExecutionStatus", queryDIR,{"executionID": executionID})
-    value = runSelectQuery(query)['results']['bindings'][0]['status']['value']
-    if value == 'planned':
-        return 'planned'
-    elif value == 'running':
-        return 'running'
-    elif value == 'completed':
-        return 'completed'
+    if len(runSelectQuery(query)["results"]["bindings"]) != 0:
+        value = runSelectQuery(query)['results']['bindings'][0]['status']['value']
+        return value
+
+@router.get("/checkStayInterval/{executionID}")
+def checkIDStatus(executionID: str):
+    query = createQueryFromFile("checkExecutionStayInterval", queryDIR,{"executionID": executionID})
+    if len(runSelectQuery(query)["results"]["bindings"]) != 0:
+        value = runSelectQuery(query)['results']['bindings'][0]['stayInterval']['value']
+        return value
 
 @router.post("/addExecutionPlan")
 def postAddExecutionPlan(data: ExecutionPlan):
@@ -66,31 +69,21 @@ def postSelectProposal(processExecutionId: str, response: Response):
 
 @router.get("/executionRunning/{processExecutionId}")
 def postExecutionRunning(processExecutionId: str, response:Response):
-    queryCheck =  createQueryFromFile("checkExecutionRunnable", queryDIR, {"processExecution": processExecutionId})
-    errors = runSelectQuery(queryCheck)
-    print(errors)
-    if len(errors["results"]["bindings"]) != 0:
-        response.status_code = 403
-        return [x["error"]["value"] for x in errors["results"]["bindings"]]
-    
     queryRun =  createQueryFromFile("setExecutionRunning", queryDIR, {"processExecution": processExecutionId})
-    print(queryRun)
-    print("jonghan1")
     return runUpdateQuery(queryRun)
 
 
-@router.post("/executionSuccessful/{processExecutionId}")
-def postExecutionSuccessful(processExecutionId: str,data: CompleteExecutionProposalSuccess,  response: Response):
-    queryCheck = createQueryFromFile("checkExecutionCompletable", queryDIR, {"processExecution": processExecutionId})
-    errors = runSelectQuery(queryCheck)
-
-    if len(errors["results"]["bindings"]) != 0:
-        response.status_code = 403
-        return [x["error"]["value"] for x in errors["results"]["bindings"]]
-    
-    queryComplete = createQueryFromFile("setExecutionSuccessful", queryDIR, {"data": data.dict(), "processExecution": processExecutionId})
-    print(queryComplete)
-    return runUpdateQuery(queryComplete) 
+'''
+@router.get("/executionSuccessful/{processExecutionId}")
+def postExecutionSuccessful(processExecutionId: str, response:Response):
+    #queryComplete = createQueryFromFile("setExecutionSuccessful", queryDIR, {"data": data.dict(), "processExecution": processExecutionId})
+    queryComplete = createQueryFromFile("setExecutionSuccessful", queryDIR, {"processExecution": processExecutionId})
+    return runUpdateQuery(queryComplete)
+'''
+@router.post("/executionSuccessful")
+def postExecutionSuccessful(data: CompleteExecutionSuccess):
+    queryAdd = createQueryFromFile("setExecutionSuccessful", queryDIR,{"data": data.dict()})
+    return runUpdateQuery(queryAdd)
 
 @router.post("/executionErrored/{processExecutionId}")
 def postExecutionErrored(processExecutionId: str, data:  CompleteExecutionErrored,  response: Response):
@@ -100,7 +93,6 @@ def postExecutionErrored(processExecutionId: str, data:  CompleteExecutionErrore
     if len(errors["results"]["bindings"]) != 0:
         response.status_code = 403
         return [x["error"]["value"] for x in errors["results"]["bindings"]]
-    
     
     queryComplete = createQueryFromFile("setExecutionErrored", queryDIR, {"data": data.dict(), "processExecution": processExecutionId})
     runUpdateQuery(queryComplete) 

@@ -1,14 +1,8 @@
-DELETE{<processExecution> :hasStatus "running"}
+DELETE{<executionID> :hasStatus "running"}
 INSERT{
-    <processExecution> :hasStatus "successful";
-          :realStartTime <realStartTime>^^xsd:datetime;
-          :realEndTime <realEndTime>^^xsd:datetime;
-          :realPerformance [
-              :emissions <emissions>^^xsd:float;
-              :quality <quality>^^xsd:float;
-              :costs <costs>^^xsd:float
-          ]
+    <executionID> :hasStatus "successful";
+          :realStartTime <realStartTime>;
+          :realEndTime <realEndTime>.
  }WHERE{
-     <processExecution> :hasStatus ?status
+     <executionID> :hasStatus ?status
  }
- #TODO fix error wth quRry
