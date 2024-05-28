@@ -8,7 +8,7 @@ Check out the documentation for your operating system (Docker is the recommended
 
 * [Docker](./docs/runningOnDocker.md)
 * [MacOS](./docs/runningOnMacOS.md)
-* [Windows](./docs/runningOnWindows.md) (Not fully tested yet)
+* [Windows](./docs/runningOnWindows.md)
 
 ## What can I do with it?
 
