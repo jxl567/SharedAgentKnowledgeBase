@@ -4,7 +4,7 @@ goal: feed online data back into ontology to enable learning based on this data
 
 ## How to run?
 
-Check out the documentation for your operating system (Docker is the recommended option)
+Check out the documentation for your operating system
 
 * [Docker](./docs/runningOnDocker.md)
 * [MacOS](./docs/runningOnMacOS.md)
